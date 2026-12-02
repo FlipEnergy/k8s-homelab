@@ -13,7 +13,7 @@ persistence:
     nfsServer: truenas-1.tgp
     nfsPath: /mnt/ZFS-3.6TB/tank
     nfsSubDatasetPaths:
-      - beaverhabits
+      - beaverhabits-data
       - flatnotes-data
       - gonic-data
       - nextcloud-data
