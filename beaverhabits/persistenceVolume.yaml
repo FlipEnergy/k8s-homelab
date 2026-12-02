@@ -1,13 +1,13 @@
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: habittrove-data
+  name: beaverhabits-data
 spec:
-  storageClassName: habittrove-data
+  storageClassName: beaverhabits-data
   capacity:
     storage: 500Mi
   accessModes:
     - ReadWriteOnce
   nfs:
-    path: /mnt/ZFS-3.6TB/tank/habittrove-data
+    path: /mnt/ZFS-3.6TB/tank/beaverhabits
     server: truenas-1.tgp

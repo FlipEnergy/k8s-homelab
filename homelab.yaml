@@ -8,6 +8,7 @@ settings:
 # Helmsman requires every app's namespace to be listed, even for disabled apps.
 # Talos enforces the "baseline" Pod Security level by default.
 namespaces:
+  beaverhabits:
   cert-manager:
   cloudflared:
   cloudflareddns:
@@ -19,7 +20,6 @@ namespaces:
   flatnotes:
   gonic:
   grocery-deals:
-  habittrove:
   headlamp:
   kube-ops-view:
   nextcloud:
@@ -151,6 +151,18 @@ apps:
   ################
   # Applications #
   ################
+  beaverhabits:
+    wait: true
+    namespace: beaverhabits
+    group: uses-nfs
+    enabled: true
+    chart: bjw-s/app-template
+    version: 5.3.0
+    valuesFile: beaverhabits/beaverhabits-values.yaml
+    secretsFile: beaverhabits/beaverhabits-secrets.yaml
+    hooks:
+      preInstall: &beaverhabits-pv beaverhabits/persistenceVolume.yaml
+      preUpgrade: *beaverhabits-pv
   concourse:
     wait: true
     namespace: concourse
@@ -201,18 +213,6 @@ apps:
     hooks:
       preInstall: &grocery-deals-pv grocery-deals/persistenceVolume.yaml
       preUpgrade: *grocery-deals-pv
-  habittrove:
-    wait: true
-    namespace: habittrove
-    group: uses-nfs
-    enabled: true
-    chart: bjw-s/app-template
-    version: 5.3.0
-    valuesFile: habittrove/habittrove-values.yaml
-    secretsFile: habittrove/habittrove-secrets.yaml
-    hooks:
-      preInstall: &habittrove-pv habittrove/persistenceVolume.yaml
-      preUpgrade: *habittrove-pv
   nextcloud:
     wait: false
     namespace: nextcloud
