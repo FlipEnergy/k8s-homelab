@@ -177,7 +177,7 @@ apps:
     namespace: discodrome
     enabled: true
     chart: bjw-s/app-template
-    version: 5.3.0
+    version: 5.4.0
     valuesFile: discodrome/discodrome-values.yaml
     secretsFile: discodrome/discodrome-secrets.yaml
   flatnotes:
