@@ -10,7 +10,7 @@ controllers:
           # -- image repository
           repository: daya0576/beaverhabits
           # -- image tag
-          tag: 0.10.1
+          tag: 0.11.1
           # -- image pull policy
           pullPolicy: IfNotPresent
 
