@@ -136,7 +136,7 @@ apps:
     namespace: redis
     enabled: true
     chart: oci://registry-1.docker.io/bitnamicharts/redis
-    version: 28.3.12
+    version: 28.3.20
     priority: -100
     valuesFile: redis/redis-values.yaml
   ###############
